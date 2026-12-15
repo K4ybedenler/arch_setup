@@ -134,8 +134,6 @@ if (( $+commands[pyenv] )); then
   eval "$(pyenv init - zsh)"
 fi
 
-# OpenClaw completion
-[[ -r "$HOME/.openclaw/completions/openclaw.zsh" ]] && source "$HOME/.openclaw/completions/openclaw.zsh"
 
 # android
 if [[ -d "$HOME/Android/Sdk" ]]; then

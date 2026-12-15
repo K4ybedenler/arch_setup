@@ -1,0 +1,133 @@
+/* ---- Palette: edit these to recolor the whole bar ---- */
+@define-color bg      rgba(24, 20, 32, 0.88);
+@define-color line    rgba(129, 90, 161, 0.45);
+@define-color hover   rgba(129, 90, 161, 0.30);
+@define-color text    #e6e0f0;
+@define-color muted   #8f88a3;
+@define-color accent  #815aa1; /* same as the Hyprland active border */
+@define-color purple  #c9a6e8;
+@define-color blue    #8fb8f0;
+@define-color teal    #7fd1c7;
+@define-color green   #a3d494;
+@define-color yellow  #f0d08a;
+@define-color orange  #f2a65a;
+@define-color red     #f0758a;
+
+* {
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 14px;
+    font-weight: 600;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+/* ---- Pills ---- */
+#custom-launcher,
+#workspaces,
+#window,
+#clock,
+#mpris,
+#custom-updates,
+#hardware,
+#controls,
+#battery,
+#tray,
+#custom-power {
+    background: @bg;
+    border: 1px solid @line;
+    border-radius: 10px;
+    padding: 0 12px;
+}
+
+#cpu, #memory, #temperature,
+#network, #bluetooth, #wireplumber, #backlight {
+    padding: 0 8px;
+}
+
+#hardware, #controls { padding: 0 4px; }
+
+/* ---- Left ---- */
+#custom-launcher {
+    color: @purple;
+    font-size: 18px;
+    padding: 0 15px 0 11px;
+}
+
+#workspaces { padding: 0 4px; }
+
+#workspaces button {
+    color: @text;
+    background: transparent;
+    border-radius: 7px;
+    margin: 4px 2px;
+    padding: 0 8px;
+    transition: all 0.2s ease;
+}
+#workspaces button.empty { color: @muted; }
+#workspaces button:hover {
+    background: @hover;
+    box-shadow: none;
+    text-shadow: none;
+}
+#workspaces button.active {
+    background: @accent;
+    color: #ffffff;
+    padding: 0 14px;
+}
+#workspaces button.urgent { background: @red; color: #181420; }
+
+#window { font-weight: 500; }
+window#waybar.empty #window {
+    background: transparent;
+    border-color: transparent;
+}
+
+/* ---- Center ---- */
+#clock { color: @text; padding: 0 16px; }
+
+/* ---- Right ---- */
+#mpris          { color: @purple; }
+#mpris.paused   { color: @muted; }
+#custom-updates { color: @yellow; }
+#cpu            { color: @blue; }
+#memory         { color: @purple; }
+#temperature    { color: @orange; }
+#network        { color: @teal; }
+#bluetooth      { color: @blue; }
+#wireplumber    { color: @green; }
+#backlight      { color: @yellow; }
+#battery        { color: @green; }
+#custom-power   { color: @red; padding: 0 14px 0 12px; }
+
+#network.disconnected,
+#bluetooth.off,
+#bluetooth.disabled,
+#wireplumber.muted { color: @muted; }
+
+#cpu.warning, #memory.warning, #battery.warning { color: @orange; }
+#cpu.critical, #memory.critical, #temperature.critical { color: @red; }
+
+#battery.critical:not(.charging) {
+    color: #181420;
+    background: @red;
+}
+
+#custom-launcher:hover,
+#clock:hover,
+#custom-power:hover { background: @hover; }
+
+/* ---- Tooltips and tray menus ---- */
+tooltip, menu {
+    background: #181420;
+    border: 1px solid @accent;
+    border-radius: 10px;
+}
+tooltip label { color: @text; padding: 4px; }
+menu menuitem { color: @text; padding: 4px 8px; }
+menu menuitem:hover { background: @hover; }
