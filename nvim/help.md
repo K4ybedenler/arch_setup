@@ -12,13 +12,14 @@
 - :LspLog     -> open current LSP server logs
 
 ### key bindings:
-- leader + pv    -> close opened file
+- leader + pv    -> open netrw file explorer
 - leader + h     -> go to the left window 
 - leader + j     -> go to the lower window 
 - leader + k     -> go to the upper window 
 - leader + l     -> go to the right window 
 - ctrl + h       -> open current help-file
 - ctrl + o       -> go to the previous window
+- ctrl + s       -> save file
 - ctrl + q       -> close current window
 - ctrl + alt + q -> close nvim
 - ctrl + alt + t -> open terminal
@@ -52,10 +53,9 @@
 - Up   -> previous item in suggestion list
 - Down -> next item in suggestion list
 - Tab  -> autocomlete current item from list
-- <leader>gd -> go to defenition
-- ctrl + y -> idk 
-- ctrl + e -> idk 
-- ctrl + p -> idk 
+- leader + gd  -> go to definition
+- ctrl + y     -> confirm selected completion
+- ctrl + e     -> abort completion menu
 - leader + gf -> format the file
 
 ### telescope:

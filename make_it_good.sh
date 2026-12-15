@@ -1,19 +1,24 @@
 #!/bin/bash
+# Copies these configs into place. Existing files are overwritten.
+set -e
+cd "$(dirname "$(readlink -f "$0")")"
 
-HOME_DIR="$HOME"
 LOCAL_CONFIG="$HOME/.config"
 ZSH_DIR="$LOCAL_CONFIG/zsh"
 
+mkdir -p "$LOCAL_CONFIG" "$ZSH_DIR"
+
 # nvim config
-NVIM_CONFIG="nvim"
+cp -r nvim "$LOCAL_CONFIG"
 
-cp -r "$NVIM_CONFIG" "$LOCAL_CONFIG"
+# hyprland config
+cp -r hypr "$LOCAL_CONFIG"
 
-# zsh config
-ZSH_CONFIG=".zshrc"
-P10K_CONFIG=".p10k.zsh"
-
-mkdir "$ZSH_DIR"
-mkdir "$ZSH_DIR/test"
-cp "$P10K_CONFIG" "$ZSH_DIR"
-cp "$ZSH_CONFIG" "$HOME_DIR"
+# zsh config: ~/.zshenv points zsh at ~/.config/zsh
+cp .zshenv "$HOME"
+cp .zshrc .p10k.zsh "$ZSH_DIR"
+# so tools that edit ~/.zshrc change the real file
+if [ -e "$HOME/.zshrc" ] && [ ! -L "$HOME/.zshrc" ]; then
+    mv "$HOME/.zshrc" "$HOME/.zshrc.old"
+fi
+ln -sfn .config/zsh/.zshrc "$HOME/.zshrc"

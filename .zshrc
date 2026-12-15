@@ -1,8 +1,7 @@
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
-# Path to your oh-my-zsh installation.
-export ZDOTDIR="$HOME/.config/zsh"
+# Path to your oh-my-zsh installation. ZDOTDIR is set in ~/.zshenv.
 export ZSH="$ZDOTDIR/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
@@ -112,15 +111,38 @@ HISTSIZE=1000
 SAVEHIST=1000
 bindkey -e
 # End of lines configured by zsh-newuser-install
-# The following lines were added by compinstall
-zstyle :compinstall filename '/home/kay/.zshrc'
 
-autoload -Uz compinit
-compinit
-
+# oh-my-zsh has already run compinit
 setopt GLOB_DOTS
-# End of lines added by compinstall
-export KITTY_CONFIG_DIRECTORY=$HOME/.config/kitty/kitty.conf
 
-autoload -U +X bashcompinit && bashcompinit
-complete -o nospace -C /usr/bin/terraform terraform
+export KITTY_CONFIG_DIRECTORY="$HOME/.config/kitty"
+export CC=clang
+export CXX=clang++
+
+# Keep PATH free of duplicates
+typeset -U path PATH
+
+# terraform completion
+if [[ -x /usr/bin/terraform ]]; then
+  autoload -U +X bashcompinit && bashcompinit
+  complete -o nospace -C /usr/bin/terraform terraform
+fi
+
+# pyenv
+if (( $+commands[pyenv] )); then
+  export PYENV_ROOT="$HOME/.pyenv"
+  eval "$(pyenv init - zsh)"
+fi
+
+# OpenClaw completion
+[[ -r "$HOME/.openclaw/completions/openclaw.zsh" ]] && source "$HOME/.openclaw/completions/openclaw.zsh"
+
+# android
+if [[ -d "$HOME/Android/Sdk" ]]; then
+  path+=("$HOME/Android/Sdk/cmdline-tools/latest/bin")
+  export ANDROID_NDK_HOME="$HOME/Android/Sdk/ndk/27.0.12077973"
+fi
+[[ -d /usr/lib/jvm/java-17-openjdk ]] && export JAVA_HOME=/usr/lib/jvm/java-17-openjdk
+
+# npm globals, then ~/.local/bin (claude) first
+path=("$HOME/.local/bin" "$HOME/.npm-global/bin" $path)

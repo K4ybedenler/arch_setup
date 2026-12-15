@@ -17,8 +17,9 @@ vim.keymap.set("n", "<C-h>", function()
     vim.cmd("setlocal nomodifiable")
 end)
 vim.api.nvim_create_user_command("Terminal", function()
-    local dir = vim.fn.getcwd()
-    print(dir)
-    vim.cmd("lcd  %:p:h")
-    vim.cmd("botright 10split | terminal")
+    -- Git root of the current file, or the current folder outside a repo
+    local dir = vim.fs.root(0, ".git") or vim.fn.getcwd()
+    vim.cmd("botright 6split")
+    vim.cmd.lcd(vim.fn.fnameescape(dir)) -- only affects the terminal's window
+    vim.cmd("terminal")
 end, {})
